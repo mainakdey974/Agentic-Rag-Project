@@ -1,0 +1,7 @@
+{
+  "backend": "sentence_transformers",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "device": "cuda",
+  "dim": 384,
+  "count": 111
+}

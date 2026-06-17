@@ -1,0 +1,69 @@
+# =========================================================
+# 1. Check ROCm installation
+# =========================================================
+
+rocminfo
+
+rocm-smi
+
+
+vllm serve mistralai/Mistral-7B-Instruct-v0.3 \
+  --host 0.0.0.0 \
+  --port 8000 \
+  --dtype float16 \
+  --max-model-len 4096 \
+  --gpu-memory-utilization 0.90
+
+
+vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-8B \
+  --host 0.0.0.0 \
+  --port 8000 \
+  --dtype bfloat16 \
+  --gpu-memory-utilization 0.90 \
+  --max-model-len 4096
+
+
+------------------------------------------------------------------------------------
+
+
+
+vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-8B \
+  --host 0.0.0.0 \
+  --port 8001 \
+  --dtype bfloat16 \
+  --gpu-memory-utilization 0.30
+
+
+vllm serve Qwen/Qwen2.5-7B-Instruct \
+  --host 0.0.0.0 \
+  --port 8000 \
+  --dtype bfloat16 \
+  --gpu-memory-utilization 0.50
+
+
+vllm serve sentence-transformers/all-MiniLM-L6-v2 \
+  --host 0.0.0.0 \
+  --port 8002 \
+  --dtype bfloat16 \
+  --gpu-memory-utilization 0.30
+
+
+vllm serve sentence-transformers/all-MiniLM-L6-v2 \
+  --task embed \
+  --attention-backend ROCM_ATTN \
+  --host 0.0.0.0 \
+  --port 8002
+
+
+vllm serve openai/gpt-oss-20b \
+  --host 0.0.0.0 \
+  --port 8002 \
+  --dtype bfloat16 \
+  --gpu-memory-utilization 0.30
+
+
+vllm serve mistralai/Mistral-7B-Instruct-v0.3 \
+  --host 0.0.0.0 \
+  --port 8003 \
+  --dtype float16 \
+  --gpu-memory-utilization 0.30

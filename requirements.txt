@@ -1,0 +1,15 @@
+langchain
+langchain_openai
+langgraph
+sentence_transformers
+faiss-cpu
+rank_bm25
+PyPDF2
+gradio
+matplotlib 
+networkx
+pypdf
+docx
+ragas
+langchain-community 
+langchain-huggingface

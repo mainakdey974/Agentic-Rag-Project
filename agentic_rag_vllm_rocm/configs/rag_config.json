@@ -1,0 +1,47 @@
+{
+  "platform_name": "NexAgent Intelligence Platform",
+  "corpus_version": "v0.1",
+  "supported_extensions": [
+    ".txt",
+    ".md",
+    ".csv",
+    ".json",
+    ".html",
+    ".htm",
+    ".pdf",
+    ".docx"
+  ],
+  "chunk_size_words": 450,
+  "chunk_overlap_words": 90,
+  "min_chunk_words": 40,
+  "bm25_top_k": 100,
+  "vector_top_k": 100,
+  "graph_top_k": 50,
+  "final_context_k": 8,
+  "hybrid_weights": {
+    "bm25": 0.4,
+    "vector": 0.45,
+    "graph": 0.15
+  },
+  "confidence_thresholds": {
+    "high": 0.3,
+    "medium": 0.2,
+    "low": 0.1
+  },
+  "local_embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_device": "cuda",
+  "embedding_batch_size": 16,
+  "vllm": {
+    "base_url": "http://localhost:8000/v1",
+    "api_key": "EMPTY",
+    "chat_model": "Qwen/Qwen2.5-7B-Instruct",
+    "temperature": 0.0,
+    "max_tokens": 700
+  },
+  "auth": {
+    "enabled": true,
+    "username_env": "NEXAGENT_USERNAME",
+    "password_env": "NEXAGENT_PASSWORD"
+  },
+  "fallback": "I could not find enough evidence in the available documents to answer this reliably."
+}
